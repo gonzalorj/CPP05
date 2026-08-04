@@ -3,6 +3,8 @@
 
 Bureaucrat::Bureaucrat(const std::string name, unsigned int grade)
 {
+	//_name = name;
+	_grade = grade;
 	std::cout << "Constructor called." << std::endl;
 }
 

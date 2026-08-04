@@ -1,16 +1,16 @@
 #include "Bureaucrat.hpp"
 
-
-Bureaucrat::Bureaucrat(const std::string name, unsigned int grade)
+Bureaucrat::Bureaucrat(const std::string name, unsigned int grade) : _name(name), _grade(grade)
 {
-	//_name = name;
-	_grade = grade;
 	std::cout << "Constructor called." << std::endl;
+	if(_grade < 1)
+		throw Bureaucrat::GradeTooHighException();
+	else if(_grade > 150)
+		throw Bureaucrat::GradeTooLowException();
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other)
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name)
 {
-	//this->_name = other._name;
 	this->_grade = other._grade;
 	std::cout << "Copy constructor called" << std::endl;
 }
@@ -19,7 +19,6 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
 	if (this == &other)
 		return *this;
-	//this->_name = other._name;
 	this->_grade = other._grade;
 	std::cout << "Copy assignment operator called" << std::endl;
 	return *this;
@@ -30,28 +29,29 @@ Bureaucrat::~Bureaucrat()
 	std::cout << "Destructor called" << std::endl;
 }
 
-const unsigned int& Bureaucrat::getGrade(void)
+const unsigned int& Bureaucrat::getGrade(void) const
 {
 	return this->_grade;
 }
 
-const std::string& Bureaucrat::getName(void)
+const std::string& Bureaucrat::getName(void) const
 {
 	return this->_name;
 }
 
-void Bureaucrat::incrementGrade(unsigned int n)
+void Bureaucrat::incrementGrade()
 {
-	_grade -= n;
-	if (_grade > 150)
+	if ((_grade - 1) < 1)
 		throw Bureaucrat::GradeTooHighException();
+	_grade --;
+	
 }
 
-void Bureaucrat::decrementGrade(unsigned int n)
-{
-	_grade += n;
-	if (_grade > 150)
+void Bureaucrat::decrementGrade()
+{	
+	if ((_grade + 1) > 150)
 		throw Bureaucrat::GradeTooLowException();
+	_grade ++;
 }
 
 const char* Bureaucrat::GradeTooHighException::what() const throw()
@@ -62,4 +62,10 @@ const char* Bureaucrat::GradeTooHighException::what() const throw()
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
 	return "Grade is too low";
+}
+
+std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat)
+{
+	out << bureaucrat.getName() << " grade, " << bureaucrat.getGrade();
+	return out;
 }

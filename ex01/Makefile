@@ -1,0 +1,29 @@
+NAME = ex00
+
+CC = c++
+
+CFLAGS = -Wall -Werror -Wextra -std=c++98
+
+SOURCES = Bureaucrat.cpp main.cpp
+
+OBJECTS = $(SOURCES:.cpp=.o)
+
+HEADERS = $(wildcard *.hpp)
+
+all: $(NAME)
+
+$(NAME): $(OBJECTS)
+	@$(CC) $(CFLAGS) $(OBJECTS) -o $(NAME)
+
+%.o: %.cpp $(HEADERS)
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+clean:
+	@$(RM) $(OBJECTS)
+
+fclean: clean
+	@$(RM) $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re

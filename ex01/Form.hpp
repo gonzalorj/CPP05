@@ -28,7 +28,11 @@ public:
 	Form(const Form& other);
 	Form& operator=(const Form& other);
 	~Form();
-    void beSigned(Bureaucrat& bureaucrat);
+    void beSigned(const Bureaucrat& bureaucrat);
+	const std::string& getName(void) const;
+	bool getIsSigned(void) const;
+	unsigned int getGradeToExec(void) const;
+	unsigned int getGradeToSign(void) const;
 };
 
 std::ostream& operator<<(std::ostream& out, const Form& form);

@@ -4,6 +4,8 @@
 #include <iostream>
 #include <exception>
 
+class Form;
+
 class Bureaucrat
 {
 private:
@@ -28,6 +30,7 @@ public:
 	const std::string& getName(void) const;
 	void incrementGrade();
 	void decrementGrade();
+	void signForm(Form& form);
 };
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat);

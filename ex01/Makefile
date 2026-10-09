@@ -1,10 +1,10 @@
-NAME = ex00
+NAME = ex01
 
 CC = c++
 
 CFLAGS = -Wall -Werror -Wextra -std=c++98
 
-SOURCES = Bureaucrat.cpp main.cpp
+SOURCES = Bureaucrat.cpp main.cpp Form.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)
 

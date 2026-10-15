@@ -4,7 +4,7 @@ CC = c++
 
 CFLAGS = -Wall -Werror -Wextra -std=c++98
 
-SOURCES = Bureaucrat.cpp main.cpp AForm.cpp
+SOURCES = Bureaucrat.cpp main.cpp AForm.cpp PresidentialPardonForm.cpp RobotomyRequestForm.cpp ShrubberyCreationForm.cpp
 
 OBJECTS = $(SOURCES:.cpp=.o)
 

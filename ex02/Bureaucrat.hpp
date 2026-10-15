@@ -22,6 +22,7 @@ public:
 		public:
 			virtual const char* what() const throw();
 	};
+	Bureaucrat(void);
 	Bureaucrat(const std::string name, unsigned int grade);
 	Bureaucrat(const Bureaucrat& other);
 	Bureaucrat& operator=(const Bureaucrat& other);
@@ -31,6 +32,7 @@ public:
 	void incrementGrade();
 	void decrementGrade();
 	void signForm(AForm& form);
+	void executeForm(AForm const & form) const;
 };
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat);

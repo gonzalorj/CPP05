@@ -1,6 +1,11 @@
 #include "Form.hpp"
 #include "Bureaucrat.hpp"
 
+Form::Form() : _name("Default"), _signed(false), _grade_to_sign(150), _grade_to_exec(150)
+{
+    std::cout << "Default constructor called" << std::endl;
+}
+
 Form::Form(const std::string name, const unsigned int grade_to_sign, const unsigned int grade_to_exec) : _name(name), _signed(false), _grade_to_sign(grade_to_sign), _grade_to_exec(grade_to_exec)
 {
     std::cout << "Constructor called." << std::endl;

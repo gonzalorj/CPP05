@@ -24,6 +24,7 @@ public:
 		public:
 			virtual const char* what() const throw();
 	};
+    Form(void);
     Form(const std::string name, const unsigned int grade_to_sign, const unsigned int grade_to_exec);
 	Form(const Form& other);
 	Form& operator=(const Form& other);

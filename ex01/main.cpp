@@ -4,16 +4,30 @@
 
 int main()
 {
-	Form form("FORM", 100, 90);
-	Bureaucrat bureaucrat("Bureaucrat", 50);
-	Bureaucrat id("ID", 100);
-	std::cout << id << std::endl;
-	
-	bureaucrat.signForm(form);
-	std::cout << id << std::endl;
+	try
+	{
+		Form f("Invalid", 0, 50);
+	}
+	catch (std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+	}
+	try
+	{
+		Form f("Invalid", 50, 151);
+	}
+	catch (std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 
-	id.signForm(form);
-	std::cout << id << std::endl;
+	Form form("Contract", 50, 25);
+	Bureaucrat low("Low", 100);
+	Bureaucrat high("High", 10);
 
+	std::cout << form << std::endl;
+	low.signForm(form);
+	high.signForm(form);
+	std::cout << form << std::endl;
 	return 0;
 }

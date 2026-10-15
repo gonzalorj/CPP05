@@ -13,6 +13,8 @@ private:
     bool _signed;
     const unsigned int _grade_to_sign;
     const unsigned int _grade_to_exec;
+protected:
+	AForm(void);
 public:
     class GradeTooHighException : public std::exception
 	{
@@ -20,6 +22,11 @@ public:
 			virtual const char* what() const throw();
 	};
 	class GradeTooLowException : public std::exception
+	{
+		public:
+			virtual const char* what() const throw();
+	};
+	class FormNotSignedException : public std::exception
 	{
 		public:
 			virtual const char* what() const throw();

@@ -25,12 +25,18 @@ PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &oth
 
 PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPardonForm &other)
 {
-    this->_target = other._target;
+    if (this != &other)
+    {
+        AForm::operator=(other);
+        this->_target = other._target;
+    }
     return (*this);
 }
 
 void PresidentialPardonForm::execute(Bureaucrat const &executor) const
 {
+    if (!this->getIsSigned())
+        throw AForm::FormNotSignedException();
     if(this->getIsSigned() && executor.getGrade() <= this->getGradeToExec())
         std::cout << this->_target << " has been pardoned by Zaphod Beeblebrox" << std::endl;
     else

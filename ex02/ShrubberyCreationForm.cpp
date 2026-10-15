@@ -27,16 +27,22 @@ ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &other)
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &other)
 {
-    this->_target = other._target;
+    if (this != &other)
+    {
+        AForm::operator=(other);
+        this->_target = other._target;
+    }
     return (*this);
 }
 
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
 {
+    if (!this->getIsSigned())
+        throw AForm::FormNotSignedException();
     if(this->getIsSigned() && executor.getGrade() <= this->getGradeToExec())
     {
         std::ofstream file;
-        file.open(this->_target + "_shrubbery");
+        file.open((this->_target + "_shrubbery").c_str());
         if(!file.is_open())
             std::cout << "Couldn't open the file" << std::endl;
         else

@@ -3,16 +3,14 @@
 #include <iostream>
 #include <fstream>
 
-ShrubberyCreationForm::ShrubberyCreationForm(): AForm("ShrubberyCreationForm", 145, 137)
+ShrubberyCreationForm::ShrubberyCreationForm(): AForm("shrubbery creation", 145, 137), _target("default")
 {
     std::cout << "ShrubberyCreationForm default constructor called" << std::endl;
-    this->_target = "default";
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string _target): AForm("ShrubberyCreationForm", 145, 137)
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string& target): AForm("shrubbery creation", 145, 137), _target(target)
 {
     std::cout << "ShrubberyCreationForm constructor called" << std::endl;
-    this->_target = _target;
 }
 
 ShrubberyCreationForm::~ShrubberyCreationForm()
@@ -35,25 +33,19 @@ ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationF
     return (*this);
 }
 
-void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
+const char* ShrubberyCreationForm::FileOpenException::what() const throw()
 {
-    if (!this->getIsSigned())
-        throw AForm::FormNotSignedException();
-    if(this->getIsSigned() && executor.getGrade() <= this->getGradeToExec())
-    {
-        std::ofstream file;
-        file.open((this->_target + "_shrubbery").c_str());
-        if(!file.is_open())
-            std::cout << "Couldn't open the file" << std::endl;
-        else
-        {
-            file << "   *   " << std::endl;
-            file << "  ***  " << std::endl;
-            file << " ***** " << std::endl;
-            file << "*******" << std::endl;
-            file << "   |   " << std::endl;
-        }
-    }
-    else
-        throw ShrubberyCreationForm::GradeTooLowException();
+    return "the output file could not be opened";
+}
+
+void ShrubberyCreationForm::executeAction() const
+{
+    std::ofstream file((_target + "_shrubbery").c_str());
+    if (!file.is_open())
+        throw ShrubberyCreationForm::FileOpenException();
+    file << "   *   " << std::endl;
+    file << "  ***  " << std::endl;
+    file << " ***** " << std::endl;
+    file << "*******" << std::endl;
+    file << "   |   " << std::endl;
 }

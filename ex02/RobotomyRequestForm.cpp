@@ -2,16 +2,14 @@
 #include <cstdlib>
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm(): AForm("RobotomyRequestForm", 72, 45)
+RobotomyRequestForm::RobotomyRequestForm(): AForm("robotomy request", 72, 45), _target("default")
 {
     std::cout << "RobotomyRequestForm default constructor called" << std::endl;
-    this->_target = "default";
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string _target): AForm("RobotomyRequestForm", 72, 45)
+RobotomyRequestForm::RobotomyRequestForm(const std::string& target): AForm("robotomy request", 72, 45), _target(target)
 {
     std::cout << "RobotomyRequestForm constructor called" << std::endl;
-    this->_target = _target;
 }
 
 RobotomyRequestForm::~RobotomyRequestForm()
@@ -34,18 +32,11 @@ RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &o
     return (*this);
 }
 
-void RobotomyRequestForm::execute(Bureaucrat const &executor) const
+void RobotomyRequestForm::executeAction() const
 {
-    if (!this->getIsSigned())
-        throw AForm::FormNotSignedException();
-    if(this->getIsSigned() && executor.getGrade() <= this->getGradeToExec())
-    {
-        std::cout << "*Drilling noises*" << std::endl;
-        if (std::rand() % 2)
-            std::cout << this->_target << " has been robotomized succesfully." << std::endl;
-        else
-            std::cout << "Robotomization failed" << std::endl;
-    }
+    std::cout << "*Drilling noises*" << std::endl;
+    if (std::rand() % 2)
+        std::cout << _target << " has been robotomized successfully" << std::endl;
     else
-        throw RobotomyRequestForm::GradeTooLowException();
+        std::cout << "Robotomy failed on " << _target << std::endl;
 }

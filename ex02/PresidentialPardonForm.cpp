@@ -1,16 +1,14 @@
 #include "AForm.hpp"
 #include "PresidentialPardonForm.hpp"
 
-PresidentialPardonForm::PresidentialPardonForm(): AForm("PresidentialPardonForm", 25, 5)
+PresidentialPardonForm::PresidentialPardonForm(): AForm("presidential pardon", 25, 5), _target("default")
 {
     std::cout << "PresidentialPardonForm default constructor called" << std::endl;
-    this->_target = "default";
 }
 
-PresidentialPardonForm::PresidentialPardonForm(std::string _target): AForm("PresidentialPardonForm", 25, 5)
+PresidentialPardonForm::PresidentialPardonForm(const std::string& target): AForm("presidential pardon", 25, 5), _target(target)
 {
     std::cout << "PresidentialPardonForm constructor called" << std::endl;
-    this->_target = _target;
 }
 
 PresidentialPardonForm::~PresidentialPardonForm()
@@ -33,12 +31,7 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
     return (*this);
 }
 
-void PresidentialPardonForm::execute(Bureaucrat const &executor) const
+void PresidentialPardonForm::executeAction() const
 {
-    if (!this->getIsSigned())
-        throw AForm::FormNotSignedException();
-    if(this->getIsSigned() && executor.getGrade() <= this->getGradeToExec())
-        std::cout << this->_target << " has been pardoned by Zaphod Beeblebrox" << std::endl;
-    else
-        throw PresidentialPardonForm::GradeTooLowException();
+    std::cout << _target << " has been pardoned by Zaphod Beeblebrox" << std::endl;
 }

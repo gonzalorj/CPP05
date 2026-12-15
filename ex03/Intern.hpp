@@ -6,12 +6,18 @@
 
 class Intern
 {
+	private:
+		typedef AForm *(Intern::*Creator)(const std::string&) const;
+
+		AForm *createPresidential(const std::string& target) const;
+		AForm *createRobotomy(const std::string& target) const;
+		AForm *createShrubbery(const std::string& target) const;
 	public:
 		Intern();
 		Intern(const Intern& other);
 		Intern&	operator=(const Intern& other);
 		~Intern();
-		AForm *makeForm(const std::string& type, const std::string& target);
+		AForm *makeForm(const std::string& type, const std::string& target) const;
 };
 
 #endif

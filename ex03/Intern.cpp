@@ -22,42 +22,43 @@ Intern::~Intern()
 {
 }
 
-static AForm *doPresidential(const std::string& target)
+AForm *Intern::createPresidential(const std::string& target) const
 {
-    return new PresidentialPardonForm(target);
+	return new PresidentialPardonForm(target);
 }
 
-static AForm *doRobotomy(const std::string& target)
+AForm *Intern::createRobotomy(const std::string& target) const
 {
-    return new RobotomyRequestForm(target);
+	return new RobotomyRequestForm(target);
 }
 
-static AForm *doShrubbery(const std::string& target)
+AForm *Intern::createShrubbery(const std::string& target) const
 {
-    return new ShrubberyCreationForm(target);
+	return new ShrubberyCreationForm(target);
 }
 
-AForm *Intern::makeForm(const std::string& type, const std::string& target)
+AForm *Intern::makeForm(const std::string& type, const std::string& target) const
 {
-    const std::string cases[3] = {
-        "presidential pardon",
-        "robotomy request",
-        "shrubbery creation"
-    };
-    AForm *(*converters[3])(const std::string&) = 
-    {
-        &doPresidential,
-        &doRobotomy,
-        &doShrubbery
-    };
-    for(int i = 0; i < 3; i++)
-    {
-        if(type  == cases[i])
-        {
-            std::cout << "Intern creates " << type << std::endl;
-            return converters[i](target);
-        }
-    }
-    std::cout << "Invalid type." << std::endl;
-    return NULL;
+	const std::string names[3] = {
+		"presidential pardon",
+		"robotomy request",
+		"shrubbery creation"
+	};
+	const Creator creators[3] = {
+		&Intern::createPresidential,
+		&Intern::createRobotomy,
+		&Intern::createShrubbery
+	};
+	for (int i = 0; i < 3; i++)
+	{
+		if (type == names[i])
+		{
+			const Creator create = creators[i];
+			AForm *form = (this->*create)(target);
+			std::cout << "Intern creates " << form->getName() << std::endl;
+			return form;
+		}
+	}
+	std::cout << "Intern couldn't create \"" << type << "\": unknown form name" << std::endl;
+	return NULL;
 }

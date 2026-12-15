@@ -3,12 +3,12 @@
 
 Form::Form() : _name("Default"), _signed(false), _grade_to_sign(150), _grade_to_exec(150)
 {
-    std::cout << "Default constructor called" << std::endl;
+    std::cout << "Form default constructor called" << std::endl;
 }
 
-Form::Form(const std::string name, const unsigned int grade_to_sign, const unsigned int grade_to_exec) : _name(name), _signed(false), _grade_to_sign(grade_to_sign), _grade_to_exec(grade_to_exec)
+Form::Form(const std::string& name, const int grade_to_sign, const int grade_to_exec) : _name(name), _signed(false), _grade_to_sign(grade_to_sign), _grade_to_exec(grade_to_exec)
 {
-    std::cout << "Constructor called." << std::endl;
+    std::cout << "Form constructor called" << std::endl;
 	if(grade_to_sign < 1 || grade_to_exec < 1)
 		throw Form::GradeTooHighException();
 	else if(grade_to_sign > 150 || grade_to_exec > 150)
@@ -17,7 +17,7 @@ Form::Form(const std::string name, const unsigned int grade_to_sign, const unsig
 
 Form::Form(const Form& other) : _name(other._name), _signed(other._signed), _grade_to_sign(other._grade_to_sign), _grade_to_exec(other._grade_to_exec)
 {
-    std::cout << "Copy constructor called" << std::endl;
+    std::cout << "Form copy constructor called" << std::endl;
 }
 
 Form& Form::operator=(const Form& other)
@@ -25,7 +25,7 @@ Form& Form::operator=(const Form& other)
 	if (this == &other)
 		return *this;
 	this->_signed = other._signed;
-	std::cout << "Copy assignment operator called" << std::endl;
+	std::cout << "Form copy assignment operator called" << std::endl;
 	return *this;
 }
 
@@ -44,12 +44,12 @@ bool Form::getIsSigned(void) const
 	return this->_signed;
 }
 
-unsigned int Form::getGradeToExec(void) const
+int Form::getGradeToExec(void) const
 {
 	return this->_grade_to_exec;
 }
 
-unsigned int Form::getGradeToSign(void) const
+int Form::getGradeToSign(void) const
 {
 	return this->_grade_to_sign;
 }
@@ -74,6 +74,6 @@ void Form::beSigned(const Bureaucrat& bureaucrat)
 
 std::ostream& operator<<(std::ostream& out, const Form& form)
 {
-	out << form.getName() << " is signed?, " << form.getIsSigned() << "grade to sign, " << form.getGradeToSign() << "grade to exec, " << form.getGradeToExec();
+	out << form.getName() << ", signed: " << (form.getIsSigned() ? "yes" : "no") << ", grade to sign: " << form.getGradeToSign() << ", grade to execute: " << form.getGradeToExec() << ".";
 	return out;
 }

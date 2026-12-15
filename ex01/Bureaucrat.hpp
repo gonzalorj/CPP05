@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <exception>
+#include <string>
 
 class Form;
 
@@ -10,7 +11,7 @@ class Bureaucrat
 {
 private:
 	const std::string _name;
-	unsigned int _grade;
+	int _grade;
 public:
 	class GradeTooHighException : public std::exception
 	{
@@ -23,11 +24,11 @@ public:
 			virtual const char* what() const throw();
 	};
 	Bureaucrat(void);
-	Bureaucrat(const std::string name, unsigned int grade);
+	Bureaucrat(const std::string& name, int grade);
 	Bureaucrat(const Bureaucrat& other);
 	Bureaucrat& operator=(const Bureaucrat& other);
 	~Bureaucrat();
-	const unsigned int& getGrade(void) const;
+	int getGrade(void) const;
 	const std::string& getName(void) const;
 	void incrementGrade();
 	void decrementGrade();
@@ -37,4 +38,3 @@ public:
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& bureaucrat);
 
 #endif
-

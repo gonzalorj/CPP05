@@ -82,5 +82,29 @@ int main()
 		std::cout << "Error: " << e.what() << std::endl;
 	}
 
+	std::cout << "\n--- Invalid grade (negative) ---" << std::endl;
+	try
+	{
+		Bureaucrat b7("Negative", -5);
+		std::cout << b7 << std::endl;
+	}
+	catch (std::exception& e)
+	{
+		std::cout << "Error: " << e.what() << std::endl;
+	}
+
+	std::cout << "\n--- Valid limits (1 and 150) ---" << std::endl;
+	try
+	{
+		Bureaucrat highest("Highest", 1);
+		Bureaucrat lowest("Lowest", 150);
+		std::cout << highest << std::endl;
+		std::cout << lowest << std::endl;
+	}
+	catch (std::exception& e)
+	{
+		std::cout << "Error: " << e.what() << std::endl;
+	}
+
 	return 0;
 }

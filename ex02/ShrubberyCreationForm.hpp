@@ -9,13 +9,18 @@ class ShrubberyCreationForm : public AForm
 {
     private:
         std::string _target;
+        void executeAction() const;
     public:
+        class FileOpenException : public std::exception
+        {
+            public:
+                virtual const char* what() const throw();
+        };
         ShrubberyCreationForm();
-        ShrubberyCreationForm(std::string target);
+        ShrubberyCreationForm(const std::string& target);
         ShrubberyCreationForm(const ShrubberyCreationForm& other);
         ShrubberyCreationForm &operator=(const ShrubberyCreationForm& other);
         ~ShrubberyCreationForm();
-        void execute(Bureaucrat const & executor) const;
 };
 
 #endif

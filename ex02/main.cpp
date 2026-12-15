@@ -32,5 +32,18 @@ int main()
 	boss.signForm(robot);
 	boss.executeForm(robot);
 	boss.executeForm(robot);
+
+	ShrubberyCreationForm unwritable("missing_directory/home");
+	boss.signForm(unwritable);
+	boss.executeForm(unwritable);
+
+	ShrubberyCreationForm limit("limit");
+	Bureaucrat signer("Signer", 145);
+	Bureaucrat below("Below", 138);
+	Bureaucrat exact("Exact", 137);
+	signer.signForm(limit);
+	below.executeForm(limit);
+	exact.executeForm(limit);
+	std::cout << limit << std::endl;
 	return 0;
 }
